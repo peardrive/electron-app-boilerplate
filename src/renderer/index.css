@@ -1,0 +1,24 @@
+/*
+ * Base layout only. Tailwind's layers and pearkit's base styles come from
+ * `pearkit/global.css`, imported once in main.tsx.
+ */
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  /* Matches pearkit's Pear Dark background, so there is no white flash on load. */
+  background-color: #09080d;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* react-native-web lays everything out with flexbox, starting at the root. */
+#root {
+  display: flex;
+  flex-direction: column;
+}

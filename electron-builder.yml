@@ -1,0 +1,53 @@
+appId: com.example.pearkit-electron
+productName: Pearkit Electron
+copyright: Copyright © 2026 PearDrive
+
+directories:
+  output: release
+  buildResources: build
+
+# Everything the app needs at runtime is bundled into `out/` by electron-vite,
+# so the packaged app ships only that plus package.json.
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+
+# Windows: a standard NSIS installer.
+win:
+  executableName: pearkit-electron
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${name}-${version}-${arch}-setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+
+# macOS: unsigned DMG + ZIP (signing and notarization are not set up yet).
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  artifactName: ${name}-${version}-${arch}.${ext}
+
+# Linux: AppImage (portable) and deb (package manager).
+linux:
+  executableName: pearkit-electron
+  category: Utility
+  # Required by the .deb package. Replace with your project's contact address.
+  maintainer: PearDrive <maintainer@example.com>
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+  artifactName: ${name}-${version}-${arch}.${ext}

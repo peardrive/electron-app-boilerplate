@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "types": ["node", "electron-vite/node"]
+  },
+  "include": [
+    "src/main",
+    "src/preload",
+    "src/ipcs",
+    "src/shared",
+    "types",
+    "electron.vite.config.ts",
+    "playwright.config.ts",
+    "tests"
+  ]
+}
